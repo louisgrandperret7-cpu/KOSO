@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contact — Votre projet · Kōsō</title>
-<meta name="description" content="Parlez-nous de votre projet : rénovation, construction, salle de bain, salle d’eau, cuisine ou terrasse. Rendez-vous au showroom Kōsō.">
+<meta name="description" content="Une question ? Écrivez à Kōsō, showroom à Nancy : nom, prénom, téléphone, e-mail et votre question.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B1815'/%3E%3Crect x='19' y='19' width='7' height='7' fill='%23E2361B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,8 +18,8 @@
     <div class="wrap">
       <p class="crumbs label"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>Contact</span></p>
       <div class="row">
-        <h1 class="page-t">Parlons de votre projet</h1>
-        <p class="lede">Quelques lignes suffisent. Nous revenons vers vous sous 48 h ouvrées pour fixer un rendez-vous.</p>
+        <h1 class="page-t">Une question ?</h1>
+        <p class="lede">Laissez-nous vos coordonnées et votre question : nous revenons vers vous sous 48 h ouvrées.</p>
       </div>
     </div>
   </header>
@@ -32,22 +32,14 @@
         <div><p class="label label--muted" style="margin-bottom:12px">Horaires</p><div class="hours" data-site="hours"></div></div>
       </aside>
       <form class="form" id="form" novalidate>
-        <div class="f f--full">
-          <span class="flab" id="type-l">Votre projet <b aria-hidden="true">*</b></span>
-          <div class="pills" role="group" aria-labelledby="type-l" id="types"></div>
-          <p class="f-err" id="type-err" hidden></p>
-        </div>
-        <div class="f"><label for="name">Nom <b aria-hidden="true">*</b></label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><p class="f-err" id="name-err" hidden></p></div>
+        <div class="f"><label for="nom">Nom <b aria-hidden="true">*</b></label><input id="nom" name="nom" autocomplete="family-name" required aria-describedby="nom-err"><p class="f-err" id="nom-err" hidden></p></div>
+        <div class="f"><label for="prenom">Prénom <b aria-hidden="true">*</b></label><input id="prenom" name="prenom" autocomplete="given-name" required aria-describedby="prenom-err"><p class="f-err" id="prenom-err" hidden></p></div>
+        <div class="f"><label for="tel">Numéro de téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
         <div class="f"><label for="email">E-mail <b aria-hidden="true">*</b></label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-err"><p class="f-err" id="email-err" hidden></p></div>
-        <div class="f"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
-        <div class="f"><label for="ville">Ville du projet</label><input id="ville" name="ville" autocomplete="address-level2"></div>
-        <div class="f f--full"><label for="budget">Budget indicatif</label>
-          <select id="budget" name="budget"><option>À définir</option><option>Moins de 10 000 €</option><option>10 000 — 25 000 €</option><option>25 000 — 50 000 €</option><option>50 000 — 100 000 €</option><option>Plus de 100 000 €</option></select></div>
-        <div class="f f--full"><label for="msg">Votre message</label><textarea id="msg" name="msg" placeholder="Surface, pièces concernées, délais, style recherché…"></textarea></div>
+        <div class="f f--full"><label for="msg">Votre question <b aria-hidden="true">*</b></label><textarea id="msg" name="msg" required aria-describedby="msg-err"></textarea><p class="f-err" id="msg-err" hidden></p></div>
         <div class="form-foot">
-          <label class="consent"><input type="checkbox" id="rgpd" required> <span>J'accepte que Kōsō utilise ces informations pour me recontacter au sujet de mon projet. <b style="color:var(--signal-ink);font-weight:500">*</b></span></label>
-          <button class="btn btn--solid" type="submit">Envoyer la demande <span class="sq" aria-hidden="true"></span></button>
-          <p class="f-err" id="rgpd-err" hidden style="width:100%"></p>
+          <button class="btn btn--solid" type="submit">Envoyer <span class="sq" aria-hidden="true"></span></button>
+          <p class="note">En envoyant ce formulaire, vous acceptez que Kōsō vous recontacte pour répondre à votre question.</p>
         </div>
       </form>
     </div>

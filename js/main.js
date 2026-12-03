@@ -61,10 +61,10 @@
   /* ——— Gabarits partagés ——— */
   const page = document.body.dataset.page || '';
   const NAV = [
-    ['carrelage.html', 'Carrelage', 'carrelage', 'Sols & murs'],
-    ['eau.html', 'L’eau', 'eau', 'Douches, baignoires, robinetterie'],
-    ['mobilier.html', 'Mobilier', 'mobilier', 'Meubles et radiateurs'],
-    ['showroom.html', 'Showroom', 'showroom', 'Horaires & adresse']
+    ['carrelage.html', 'Carreaux', 'carrelage'],
+    ['eau.html', 'L’eau', 'eau'],
+    ['deco.html', 'Déco', 'deco'],
+    ['showroom.html', 'Kesaco', 'showroom']
   ];
   /* Icônes dessinées dans la page (aucune bibliothèque externe) */
   const ic = (d, fill) => `<svg viewBox="0 0 24 24" width="1em" height="1em" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${d}</svg>`;
@@ -79,6 +79,7 @@
     play: ic('<path d="M7 4.5v15l12.5-7.5z"/>', true),
     pin: ic('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
     clock: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    mail: ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/>'),
     phone: ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
     x: ic('<path d="M6 6l12 12M18 6L6 18"/>'),
     left: ic('<path d="M15 5l-7 7 7 7"/>'),
@@ -90,20 +91,26 @@
   const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
   D.ICON_X = X;
 
-  const CTX = { accueil: '', carrelage: 'Carrelage', eau: 'L’eau', mobilier: 'Mobilier', showroom: 'Le showroom', contact: 'Contact' };
   const hdr = document.createElement('header');
   hdr.className = 'hdr';
   hdr.innerHTML = `<div class="hdr-in">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i aria-hidden="true"></i></button>
     <a class="logo" href="index.html" aria-label="Kōsō, accueil">Kōsō<span class="sq" aria-hidden="true"></span></a>
-    <nav class="nav" aria-label="Navigation principale">${NAV.map(([h, l, id]) => `<a href="${h}"${page === id ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
-    <div class="hdr-r">
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i aria-hidden="true"></i></button>
-    </div></div>`;
+    <a class="hdr-ic" href="contact.html" aria-label="Contact" title="Contact"${page === 'contact' ? ' aria-current="page"' : ''}>${D.SVG.mail}</a>
+  </div>`;
+  /* Menu : une colonne par onglet, avec ses marques */
+  const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
+  const MENU_ORDER = { eau: ['fantini', 'ritmonio', 'vismara', 'disenia'], deco: ['orac', 'ideagroup', 'cielo', 'antrax'] };
+  const brandsOf = id => {
+    const l = (D.brands || []).filter(b => b.page === id);
+    if (MENU_ORDER[id]) return MENU_ORDER[id].map(k => l.find(b => b.id === k)).filter(Boolean);
+    return l.sort((a, b) => norm(a.name).localeCompare(norm(b.name), 'fr', { numeric: true }));
+  };
   const menu = document.createElement('div');
   menu.className = 'menu'; menu.id = 'menu';
   menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', 'Menu');
-  menu.innerHTML = `<nav aria-label="Menu mobile">${[['index.html', 'Accueil', 'accueil'], ...NAV].map(([h, l, id]) => `<a href="${h}"${page === id ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
-    <div class="menu-foot"><span>${ph(D.SITE.address)}</span><span>${ph(D.SITE.city)}</span><span>${ph(D.SITE.phone)}</span></div>`;
+  menu.innerHTML = `<div class="menu-cols">${NAV.map(([h, l, id]) => `<section class="menu-col"><a class="menu-h" href="${h}"${page === id ? ' aria-current="page"' : ''}>${l}</a><ul>${brandsOf(id).map(b => `<li><a href="${h}#${b.id}">${D.esc(b.name)}</a></li>`).join('')}</ul></section>`).join('')}</div>
+    <div class="menu-foot"><span>${ph(D.SITE.address)}</span><span>${ph(D.SITE.city)}</span></div>`;
   document.body.prepend(menu);
   document.body.prepend(hdr);
   const skip = document.createElement('a'); skip.className = 'skip'; skip.href = '#main'; skip.textContent = 'Aller au contenu';
@@ -121,7 +128,7 @@
       <li>${D.SITE.emailHref ? `<a href="mailto:${D.SITE.emailHref}">${D.esc(D.SITE.email)}</a>` : ph(D.SITE.email)}</li></ul></div>
     <div class="foot-col foot-soc"><p class="foot-h">Suivez-nous</p><div class="socials">${soc}</div></div>
   </div>
-  <div class="foot-base"><span>© ${new Date().getFullYear()} Kōsō — Showroom à Nancy</span><span>Carrelage · L’eau · Mobilier</span></div>`;
+  <div class="foot-base"><span>© ${new Date().getFullYear()} Kōsō — Showroom à Nancy</span><span>Carreaux · L’eau · Déco</span></div>`;
   document.body.append(foot);
 
   /* Champs [data-site] dans les pages */
