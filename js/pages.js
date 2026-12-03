@@ -23,7 +23,7 @@
       const list = mine.filter(b => g.id === '*' || b.group === g.id); if (!list.length) return;
       const withPh = list.filter(b => (b.ph || []).length), without = list.filter(b => !(b.ph || []).length);
       html += `<section class="bgroup" id="grp-${g.id}" aria-labelledby="g-${gi}">
-        <header class="bgroup-h"><h2 id="g-${gi}" class="sec-t">${esc(g.t)}</h2><p class="lede">${esc(g.l)}</p></header>`; gi++;
+        ${g.id === 'ceramique' ? '' : `<header class="bgroup-h"><h2 id="g-${gi}" class="sec-t">${esc(g.t)}</h2><p class="lede">${esc(g.l)}</p></header>`}`; gi++;
       withPh.forEach(b => {
         const P = photos(b);
         html += `<article class="bsec" id="${b.id}" aria-labelledby="h-${b.id}">
@@ -45,7 +45,7 @@
     if (cx) cx.innerHTML = (D.carreaux || []).map((c, i) => `<figure class="cx rv" data-d="${(i % 4 * .05).toFixed(2)}">
         <div class="cx-m"><img src="assets/img/t/${esc(c.f)}" alt="Carreau ${esc(c.n)}, ${esc(D.brand(c.b).name)}" loading="lazy" decoding="async"></div>
         <figcaption><b>${esc(c.n)}</b><span class="label label--muted">${esc(D.brand(c.b).name)}</span></figcaption></figure>`).join('');
-    jump.innerHTML = mine.map(b => `<a href="#${b.id}">${esc(b.name)}</a>`).join('');
+    if (jump) jump.innerHTML = mine.map(b => `<a href="#${b.id}">${esc(b.name)}</a>`).join('');
 
     /* ——— Visionneuse ——— */
     const dlg = $('#lb'), img = $('#lb-img'), cap = $('#lb-cap'), cnt = $('#lb-n');
