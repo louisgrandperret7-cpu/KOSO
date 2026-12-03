@@ -292,3 +292,15 @@ dialog.lb::backdrop{background:#fff}
 .sl-arrow,.sl-cap,.sl-pause,.sl-dots{z-index:3}
 @media (max-width:700px){.sl-defn{padding-inline:46px}.sl-defn em{font-size:14px;gap:3px;max-width:none}}
 .faience{margin-top:14px;font-size:clamp(17px,1.5vw,20px)}
+
+/* Menu déroulant : un volet par onglet */
+.menu-acc{display:grid;align-content:start;max-width:760px;width:100%;margin:0 auto;border-top:1px solid var(--rule)}
+.menu-it,.menu-solo{border-bottom:1px solid var(--hair)}
+.menu-acc .menu-h{display:flex;justify-content:space-between;align-items:center;padding:clamp(14px,2vw,20px) 0;cursor:pointer;list-style:none}
+.menu-acc summary::-webkit-details-marker{display:none}
+.menu-acc summary::after{content:"+";font-size:.8em;font-weight:400;transition:transform .3s}
+.menu-it[open] summary::after{transform:rotate(45deg)}
+.menu-acc ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 24px;padding:0 0 22px;font-size:16px}
+.menu-acc li a{display:block;padding:4px 0;color:var(--muted)}
+.menu-acc li a:hover{color:var(--ink)}
+.menu-acc li:first-child a{color:var(--ink);font-weight:600}

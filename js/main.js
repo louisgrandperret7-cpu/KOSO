@@ -109,7 +109,7 @@
   const menu = document.createElement('div');
   menu.className = 'menu'; menu.id = 'menu';
   menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', 'Menu');
-  menu.innerHTML = `<div class="menu-cols">${NAV.map(([h, l, id]) => `<section class="menu-col"><a class="menu-h" href="${h}"${page === id ? ' aria-current="page"' : ''}>${l}</a><ul>${brandsOf(id).map(b => `<li><a href="${h}#${b.id}">${D.esc(b.name)}</a></li>`).join('')}</ul></section>`).join('')}</div>
+  menu.innerHTML = `<nav class="menu-acc" aria-label="Menu">${NAV.map(([h, l, id]) => { const bs = brandsOf(id); return bs.length ? `<details class="menu-it"${page === id ? ' open' : ''}><summary class="menu-h">${l}</summary><ul><li><a href="${h}">Tout voir</a></li>${bs.map(b => `<li><a href="${h}#${b.id}">${D.esc(b.name)}</a></li>`).join('')}</ul></details>` : `<a class="menu-h menu-solo" href="${h}"${page === id ? ' aria-current="page"' : ''}>${l}</a>`; }).join('')}</nav>
     <div class="menu-foot"><span>${ph(D.SITE.address)}</span><span>${ph(D.SITE.city)}</span></div>`;
   document.body.prepend(menu);
   document.body.prepend(hdr);
@@ -162,14 +162,14 @@
     mbtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     document.body.classList.toggle('is-locked', open);
     if (D.lenis) open ? D.lenis.stop() : D.lenis.start();
-    if (open) setTimeout(() => D.$('a', menu).focus(), 300); else mbtn.focus({ preventScroll: true });
+    if (open) setTimeout(() => D.$('summary, a', menu).focus(), 300); else mbtn.focus({ preventScroll: true });
   };
   mbtn.addEventListener('click', () => setMenu(mbtn.getAttribute('aria-expanded') !== 'true'));
   menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false) });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false);
     if (e.key === 'Tab' && menu.classList.contains('is-open')) {
-      const f = [mbtn, ...D.$$('a', menu)]; const i = f.indexOf(document.activeElement);
+      const f = [mbtn, ...D.$$('summary, a', menu).filter(x => x.offsetParent)]; const i = f.indexOf(document.activeElement);
       if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus() }
       else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus() }
     }
