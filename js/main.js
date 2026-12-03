@@ -61,9 +61,9 @@
   /* ——— Gabarits partagés ——— */
   const page = document.body.dataset.page || '';
   const NAV = [
-    ['carrelage.html', 'Carreaux', 'carrelage'],
+    ['carrelage.html', 'Les carreaux', 'carrelage'],
     ['eau.html', 'L’eau', 'eau'],
-    ['deco.html', 'Déco', 'deco'],
+    ['deco.html', 'La déco', 'deco'],
     ['showroom.html', 'Kesaco', 'showroom']
   ];
   /* Icônes dessinées dans la page (aucune bibliothèque externe) */
