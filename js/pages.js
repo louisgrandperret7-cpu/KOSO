@@ -19,7 +19,7 @@
     D.groups[page].forEach(g => {
       const list = mine.filter(b => b.group === g.id); if (!list.length) return;
       const withPh = list.filter(b => (b.ph || []).length), without = list.filter(b => !(b.ph || []).length);
-      html += `<section class="bgroup" aria-labelledby="g-${gi}">
+      html += `<section class="bgroup" id="grp-${g.id}" aria-labelledby="g-${gi}">
         <header class="bgroup-h"><h2 id="g-${gi}" class="sec-t">${esc(g.t)}</h2><p class="lede">${esc(g.l)}</p></header>`; gi++;
       withPh.forEach(b => {
         const P = photos(b);

@@ -101,6 +101,7 @@
   /* Menu : une colonne par onglet, avec ses marques */
   const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
   const MENU_ORDER = { eau: ['fantini', 'ritmonio', 'vismara', 'disenia'], deco: ['orac', 'ideagroup', 'cielo', 'antrax'] };
+  const SUBS = [['Faïence', '#faience'], ['Sol', '#sol'], ['Parquet', '#grp-parquet'], ['Pierre & terre cuite', '#grp-pierre'], ['Pose & finitions', '#grp-pose']].map(s => ({ sub: s }));
   const brandsOf = id => {
     const l = (D.brands || []).filter(b => b.page === id);
     if (MENU_ORDER[id]) return MENU_ORDER[id].map(k => l.find(b => b.id === k)).filter(Boolean);
@@ -109,7 +110,7 @@
   const menu = document.createElement('div');
   menu.className = 'menu'; menu.id = 'menu';
   menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', 'Menu');
-  menu.innerHTML = `<nav class="menu-acc" aria-label="Menu">${NAV.map(([h, l, id]) => { const bs = brandsOf(id); return bs.length ? `<details class="menu-it"${page === id ? ' open' : ''}><summary class="menu-h">${l}</summary><ul><li><a href="${h}">Tout voir</a></li>${bs.map(b => `<li><a href="${h}#${b.id}">${D.esc(b.name)}</a></li>`).join('')}</ul></details>` : `<a class="menu-h menu-solo" href="${h}"${page === id ? ' aria-current="page"' : ''}>${l}</a>`; }).join('')}</nav>
+  menu.innerHTML = `<nav class="menu-acc" aria-label="Menu">${NAV.map(([h, l, id]) => { const bs = id === 'carrelage' ? SUBS : brandsOf(id); return bs.length ? `<details class="menu-it"${page === id ? ' open' : ''}><summary class="menu-h">${l}</summary><ul><li><a href="${h}">Tout voir</a></li>${bs.map(b => b.sub ? `<li><a href="${h}${b.sub[1]}">${D.esc(b.sub[0])}</a></li>` : `<li><a href="${h}#${b.id}">${D.esc(b.name)}</a></li>`).join('')}</ul></details>` : `<a class="menu-h menu-solo" href="${h}"${page === id ? ' aria-current="page"' : ''}>${l}</a>`; }).join('')}</nav>
     <div class="menu-foot"><span>${ph(D.SITE.address)}</span><span>${ph(D.SITE.city)}</span></div>`;
   document.body.prepend(menu);
   document.body.prepend(hdr);
