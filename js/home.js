@@ -31,13 +31,14 @@
   document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(st) : run());
   show(0); setPaused(paused);
 
-  /* Les marques, de A à Z */
-  const az = $('#az');
-  if (az && D.brands) {
+  /* Bandeau des marques qui défile */
+  const bb = $('#bb');
+  if (bb && D.brands) {
     const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
     const list = [...D.brands].sort((a, b) => norm(a.name).localeCompare(norm(b.name), 'fr', { numeric: true }));
-    const groups = [];
-    list.forEach(b => { const k = /\d/.test(norm(b.name)[0]) ? '0–9' : norm(b.name)[0].toUpperCase(); const g = groups[groups.length - 1]; (g && g.k === k) ? g.l.push(b) : groups.push({ k, l: [b] }) });
-    az.innerHTML = groups.map(g => `<div class="az-g rv"><p class="az-letter" aria-hidden="true">${g.k}</p>${g.l.map(b => `<a href="${b.page === 'carrelage' ? 'carrelage' : b.page}.html#${b.id}"><span class="az-n">${esc(b.name)}</span></a>`).join('')}</div>`).join('');
+    const one = list.map(b => `<a class="bb-i" href="${b.page === 'carrelage' ? 'carrelage' : b.page}.html#${b.id}">${esc(b.name)}</a>`).join('');
+    const grp = `<div class="bb-g">${one}</div>`;
+    bb.innerHTML = grp + grp;
+    bb.style.animationDuration = Math.max(30, Math.round(bb.firstChild.scrollWidth / 70)) + 's';
   }
 })();

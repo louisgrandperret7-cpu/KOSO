@@ -20,9 +20,9 @@
     if (SP && subDef) { document.title = subDef.t + ' · Kōsō'; const h1 = $('#sous-t'), cr = $('#sous-cr'); h1 && (h1.textContent = subDef.t); cr && (cr.textContent = subDef.t); }
     const mine = SP ? (subDef ? subDef.b.map(k => D.brand(k)).filter(Boolean).sort(cmp) : []) : D.brands.filter(b => b.page === page).sort(cmp);
     let html = '', gi = 0;
-    const SUB = !SP && page !== 'carrelage' && D.subs && D.subs[page];
+    const SUB = null;
     if (SUB) html += `<section class="subs" aria-label="Sous-catégories">${SUB.map(s => `<div class="sub" id="${s.id}"><h2><a href="sous.html?c=${s.id}">${esc(s.t)}</a></h2></div>`).join('')}</section>`;
-    const GR = SP ? [{ id: '*', t: '', l: '' }] : SUB ? [{ id: '*', t: 'Les marques', l: 'Chaque marque, avec ses photos.' }] : D.groups[page];
+    const GR = (SP || page !== 'carrelage') ? [{ id: '*', t: '', l: '' }] : D.groups[page];
     GR.forEach(g => {
       const list = mine.filter(b => g.id === '*' || b.group === g.id); if (!list.length) return;
       const withPh = list.filter(b => (b.ph || []).length), without = list.filter(b => !(b.ph || []).length);
