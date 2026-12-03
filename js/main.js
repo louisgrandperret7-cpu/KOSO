@@ -101,16 +101,10 @@
   /* Menu : une colonne par onglet, avec ses marques */
   const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
   const MENU_ORDER = { eau: ['fantini', 'ritmonio', 'vismara', 'disenia'], deco: ['orac', 'ideagroup', 'cielo', 'antrax'] };
-  const SUBS = [['Faïence', '#faience'], ['Sol', '#sol'], ['Parquet', '#grp-parquet'], ['Pierre & terre cuite', '#grp-pierre'], ['Pose & finitions', '#grp-pose']].map(s => ({ sub: s }));
-  const brandsOf = id => {
-    const l = (D.brands || []).filter(b => b.page === id);
-    if (MENU_ORDER[id]) return MENU_ORDER[id].map(k => l.find(b => b.id === k)).filter(Boolean);
-    return l.sort((a, b) => norm(a.name).localeCompare(norm(b.name), 'fr', { numeric: true }));
-  };
   const menu = document.createElement('div');
   menu.className = 'menu'; menu.id = 'menu';
   menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', 'Menu');
-  menu.innerHTML = `<nav class="menu-acc" aria-label="Menu">${NAV.map(([h, l, id]) => { const bs = id === 'carrelage' ? SUBS : brandsOf(id); return bs.length ? `<details class="menu-it"${page === id ? ' open' : ''}><summary class="menu-h">${l}</summary><ul><li><a href="${h}">Tout voir</a></li>${bs.map(b => b.sub ? `<li><a href="${h}${b.sub[1]}">${D.esc(b.sub[0])}</a></li>` : `<li><a href="${h}#${b.id}">${D.esc(b.name)}</a></li>`).join('')}</ul></details>` : `<a class="menu-h menu-solo" href="${h}"${page === id ? ' aria-current="page"' : ''}>${l}</a>`; }).join('')}</nav>
+  menu.innerHTML = `<nav class="menu-acc" aria-label="Menu">${NAV.map(([h, l, id]) => { const ss = (D.subs || {})[id]; if (!ss) return `<a class="menu-h menu-solo" href="${h}"${page === id ? ' aria-current="page"' : ''}>${l}</a>`; return `<div class="menu-it${page === id ? ' is-open' : ''}"><button class="menu-h" type="button" aria-expanded="${page === id}" aria-controls="mp-${id}">${l}<span class="pm" aria-hidden="true"></span></button><div class="menu-p" id="mp-${id}"><div class="menu-pi"><ul>${ss.map(s => `<li><a href="${h}#${s.id}">${D.esc(s.t)}${s.b && s.b.length ? `<small>${s.b.map(k => D.esc(D.brand(k).name)).join(' · ')}</small>` : ''}</a></li>`).join('')}</ul></div></div></div>`; }).join('')}</nav>
     <div class="menu-foot"><span>${ph(D.SITE.address)}</span><span>${ph(D.SITE.city)}</span></div>`;
   document.body.prepend(menu);
   document.body.prepend(hdr);
@@ -163,14 +157,19 @@
     mbtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     document.body.classList.toggle('is-locked', open);
     if (D.lenis) open ? D.lenis.stop() : D.lenis.start();
-    if (open) setTimeout(() => D.$('summary, a', menu).focus(), 300); else mbtn.focus({ preventScroll: true });
+    if (open) setTimeout(() => D.$('button.menu-h, a', menu).focus(), 300); else mbtn.focus({ preventScroll: true });
   };
+  D.$$('.menu-it .menu-h', menu).forEach(bt => bt.addEventListener('click', () => {
+    const it = bt.parentElement, open = !it.classList.contains('is-open');
+    D.$$('.menu-it', menu).forEach(x => { x.classList.remove('is-open'); D.$('.menu-h', x).setAttribute('aria-expanded', 'false') });
+    if (open) { it.classList.add('is-open'); bt.setAttribute('aria-expanded', 'true') }
+  }));
   mbtn.addEventListener('click', () => setMenu(mbtn.getAttribute('aria-expanded') !== 'true'));
   menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false) });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false);
     if (e.key === 'Tab' && menu.classList.contains('is-open')) {
-      const f = [mbtn, ...D.$$('summary, a', menu).filter(x => x.offsetParent)]; const i = f.indexOf(document.activeElement);
+      const f = [mbtn, ...D.$$('button.menu-h, a', menu).filter(x => getComputedStyle(x).visibility !== 'hidden')]; const i = f.indexOf(document.activeElement);
       if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus() }
       else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus() }
     }
