@@ -106,6 +106,8 @@
   menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', 'Menu');
   menu.innerHTML = `<nav class="menu-acc" aria-label="Menu">${NAV.map(([h, l, id]) => { const ss = (D.subs || {})[id]; if (!ss) return `<a class="menu-h menu-solo" href="${h}"${page === id ? ' aria-current="page"' : ''}>${l}</a>`; return `<div class="menu-it${page === id ? ' is-open' : ''}"><button class="menu-h" type="button" aria-expanded="${page === id}" aria-controls="mp-${id}">${l}<span class="pm" aria-hidden="true"></span></button><div class="menu-p" id="mp-${id}"><div class="menu-pi"><ul>${ss.map(s => `<li><a href="${h}#${s.id}">${D.esc(s.t)}${s.b && s.b.length ? `<small>${s.b.map(k => D.esc(D.brand(k).name)).join(' · ')}</small>` : ''}</a></li>`).join('')}</ul></div></div></div>`; }).join('')}</nav>
     <div class="menu-foot"><span>${ph(D.SITE.address)}</span><span>${ph(D.SITE.city)}</span></div>`;
+  const menuBg = document.createElement('div'); menuBg.className = 'menu-bg'; menuBg.setAttribute('aria-hidden', 'true');
+  document.body.prepend(menuBg);
   document.body.prepend(menu);
   document.body.prepend(hdr);
   const skip = document.createElement('a'); skip.className = 'skip'; skip.href = '#main'; skip.textContent = 'Aller au contenu';
@@ -152,6 +154,7 @@
   const mbtn = D.$('.menu-btn', hdr);
   const setMenu = open => {
     menu.classList.toggle('is-open', open);
+    menuBg.classList.toggle('is-open', open);
     hdr.classList.toggle('menu-on', open);
     mbtn.setAttribute('aria-expanded', String(open));
     mbtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
@@ -164,6 +167,7 @@
     D.$$('.menu-it', menu).forEach(x => { x.classList.remove('is-open'); D.$('.menu-h', x).setAttribute('aria-expanded', 'false') });
     if (open) { it.classList.add('is-open'); bt.setAttribute('aria-expanded', 'true') }
   }));
+  menuBg.addEventListener('click', () => setMenu(false));
   mbtn.addEventListener('click', () => setMenu(mbtn.getAttribute('aria-expanded') !== 'true'));
   menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false) });
   document.addEventListener('keydown', e => {

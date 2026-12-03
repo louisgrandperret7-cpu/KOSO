@@ -294,7 +294,7 @@ dialog.lb::backdrop{background:#fff}
 .faience{margin-top:14px;font-size:clamp(17px,1.5vw,20px)}
 
 /* Menu : volets qui glissent */
-.menu-acc{display:grid;align-content:start;max-width:760px;width:100%;margin:0;border-top:1px solid var(--rule)}
+.menu-acc{display:grid;align-content:start;width:100%;margin:0;border-top:1px solid var(--rule)}
 .menu-it,.menu-solo{border-bottom:1px solid var(--hair)}
 .menu-acc .menu-h{display:flex;justify-content:space-between;align-items:center;width:100%;padding:clamp(14px,2vw,20px) 0;text-align:left;cursor:pointer}
 .menu-acc .pm{position:relative;width:16px;height:16px;flex:none}
@@ -315,3 +315,10 @@ dialog.lb::backdrop{background:#fff}
 .sub p{color:var(--muted)}
 .sub .chips{display:flex;flex-wrap:wrap;gap:8px}
 @media (min-width:800px){.sub{grid-template-columns:1fr 1.2fr 1.4fr;align-items:baseline;gap:24px}}
+
+/* Menu en volet à gauche : la page reste visible à droite */
+.menu{inset:0 auto 0 0;width:min(100vw,780px);max-width:100%;border-right:1px solid var(--rule);opacity:1;transform:translateX(-102%);transition:transform .45s cubic-bezier(.22,.7,.2,1),visibility 0s .45s}
+.menu.is-open{transform:none;transition:transform .45s cubic-bezier(.22,.7,.2,1),visibility 0s}
+.menu-bg{position:fixed;inset:0;z-index:74;background:rgba(0,0,0,.32);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.menu-bg.is-open{opacity:1;visibility:visible;transition:opacity .35s}
+@media (prefers-reduced-motion:reduce){.menu,.menu.is-open{transition:none}}
