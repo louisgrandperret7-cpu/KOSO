@@ -17,7 +17,7 @@
     const mine = D.brands.filter(b => b.page === page).sort(cmp);
     let html = '', gi = 0;
     const SUB = page !== 'carrelage' && D.subs && D.subs[page];
-    if (SUB) html += `<section class="subs" aria-label="Sous-catégories">${SUB.map(s => `<div class="sub" id="${s.id}"><h2>${esc(s.t)}</h2><p>${esc(s.l)}</p><div class="chips">${s.b.map(k => { const b = D.brand(k); return `<a href="${b.page === 'carrelage' ? 'carrelage' : b.page}.html#${b.id}">${esc(b.name)}</a>` }).join('')}</div></div>`).join('')}</section>`;
+    if (SUB) html += `<section class="subs" aria-label="Sous-catégories">${SUB.map(s => `<div class="sub" id="${s.id}"><h2>${esc(s.t)}</h2></div>`).join('')}</section>`;
     const GR = SUB ? [{ id: '*', t: 'Les marques', l: 'Chaque marque, avec ses photos.' }] : D.groups[page];
     GR.forEach(g => {
       const list = mine.filter(b => g.id === '*' || b.group === g.id); if (!list.length) return;
