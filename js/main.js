@@ -64,7 +64,7 @@
     ['carrelage.html', 'Les carreaux', 'carrelage'],
     ['eau.html', 'L’eau', 'eau'],
     ['deco.html', 'La déco', 'deco'],
-    ['showroom.html', 'Kesaco', 'showroom']
+    ['showroom.html', 'Kōsō Kesaco', 'showroom']
   ];
   /* Icônes dessinées dans la page (aucune bibliothèque externe) */
   const ic = (d, fill) => `<svg viewBox="0 0 24 24" width="1em" height="1em" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${d}</svg>`;
@@ -104,7 +104,7 @@
   const menu = document.createElement('div');
   menu.className = 'menu'; menu.id = 'menu';
   menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', 'Menu');
-  menu.innerHTML = `<nav class="menu-acc" aria-label="Menu">${NAV.map(([h, l, id]) => { const ss = (D.subs || {})[id]; if (!ss) return `<a class="menu-h menu-solo" href="${h}"${page === id ? ' aria-current="page"' : ''}>${l}</a>`; return `<div class="menu-it${page === id ? ' is-open' : ''}"><button class="menu-h" type="button" aria-expanded="${page === id}" aria-controls="mp-${id}">${l}<span class="pm" aria-hidden="true"></span></button><div class="menu-p" id="mp-${id}"><div class="menu-pi"><ul>${ss.map(s => `<li><a href="${h}#${s.id}">${D.esc(s.t)}</a></li>`).join('')}</ul></div></div></div>`; }).join('')}</nav>
+  menu.innerHTML = `<nav class="menu-acc" aria-label="Menu">${NAV.map(([h, l, id]) => { const ss = (D.subs || {})[id]; if (!ss) return `<a class="menu-h menu-solo" href="${h}"${page === id ? ' aria-current="page"' : ''}>${l}</a>`; return `<div class="menu-it${page === id ? ' is-open' : ''}"><button class="menu-h" type="button" aria-expanded="${page === id}" aria-controls="mp-${id}">${l}<span class="pm" aria-hidden="true"></span></button><div class="menu-p" id="mp-${id}"><div class="menu-pi"><ul>${ss.map(s => `<li><a href="sous.html?c=${s.id}">${D.esc(s.t)}</a></li>`).join('')}</ul></div></div></div>`; }).join('')}</nav>
     <div class="menu-foot"><span>${ph(D.SITE.address)}</span><span>${ph(D.SITE.city)}</span></div>`;
   const menuBg = document.createElement('div'); menuBg.className = 'menu-bg'; menuBg.setAttribute('aria-hidden', 'true');
   document.body.prepend(menuBg);
