@@ -64,7 +64,7 @@
     ['carrelage.html', 'Les carreaux', 'carrelage'],
     ['eau.html', 'L’eau', 'eau'],
     ['deco.html', 'La déco', 'deco'],
-    ['showroom.html', 'Kōsō Kesaco', 'showroom']
+    ['showroom.html', 'KOSO, kesaco ?', 'showroom']
   ];
   /* Icônes dessinées dans la page (aucune bibliothèque externe) */
   const ic = (d, fill) => `<svg viewBox="0 0 24 24" width="1em" height="1em" ${fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${d}</svg>`;
