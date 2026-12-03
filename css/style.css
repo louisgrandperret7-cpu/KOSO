@@ -339,3 +339,7 @@ dialog.lb::backdrop{background:#fff}
 .sl-defn span:first-child{font-weight:700}
 @media (max-width:700px){.sl-defn em{font-size:20px;gap:2px}}
 @media (max-width:700px){.sl-defn{top:40%}.sl-defn em{font-size:17px;line-height:1.1;max-width:none}}
+
+.bb-l img{height:36px;width:auto;max-width:190px;display:block}
+.bb-l img.mono{filter:brightness(0)}
+@media (max-width:700px){.bb-l img{height:28px}}
