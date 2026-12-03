@@ -23,7 +23,7 @@
       const list = mine.filter(b => g.id === '*' || b.group === g.id); if (!list.length) return;
       const withPh = list.filter(b => (b.ph || []).length), without = list.filter(b => !(b.ph || []).length);
       html += `<section class="bgroup" id="grp-${g.id}" aria-labelledby="g-${gi}">
-        ${g.id === 'ceramique' ? '' : `<header class="bgroup-h"><h2 id="g-${gi}" class="sec-t">${esc(g.t)}</h2><p class="lede">${esc(g.l)}</p></header>`}`; gi++;
+        <header class="bgroup-h"><h2 id="g-${gi}" class="sec-t">${esc(g.t)}</h2>${g.l ? `<p class="lede">${esc(g.l)}</p>` : ''}</header>`; gi++;
       withPh.forEach(b => {
         const P = photos(b);
         html += `<article class="bsec" id="${b.id}" aria-labelledby="h-${b.id}">
