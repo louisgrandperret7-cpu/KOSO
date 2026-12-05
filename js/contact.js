@@ -40,7 +40,7 @@
     const form = $('#form');
     form.innerHTML = `<div class="form-done" role="status" tabindex="-1">
       <p class="display h-2">Merci, ${esc($('#prenom').value)}.</p>
-      <p class="lede">${to ? 'Votre messagerie s’ouvre avec le message pré-rempli : il ne reste qu’à l’envoyer.' : 'Nous revenons vers vous sous 48 h ouvrées.'}</p>
+      <p class="lede">${to ? 'Votre messagerie s’ouvre avec le message pré-rempli : il ne reste qu’à l’envoyer.' : 'Nous revenons vers vous le plus rapidement possible.'}</p>
       ${to ? '' : '<p class="todo" style="white-space:normal;display:inline-block">Envoi à configurer : renseignez emailHref dans js/main.js (ou branchez un service de formulaire dans js/contact.js).</p>'}</div>`;
     $('.form-done', form).focus();
   });
