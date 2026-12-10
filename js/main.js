@@ -124,8 +124,7 @@
       <li>${D.SITE.phoneHref ? `<a href="tel:${D.SITE.phoneHref}">${D.esc(D.SITE.phone)}</a>` : ph(D.SITE.phone)}</li>
       <li>${D.SITE.emailHref ? `<a href="mailto:${D.SITE.emailHref}">${D.esc(D.SITE.email)}</a>` : ph(D.SITE.email)}</li></ul></div>
     <div class="foot-col foot-soc"><p class="foot-h">Suivez-nous</p><div class="socials">${soc}</div></div>
-  </div>
-  <div class="foot-base"><span>© ${new Date().getFullYear()} Kōsō — Showroom à Nancy</span><span>Carreaux · L’eau · Déco</span></div>`;
+  </div>`;
   document.body.append(foot);
 
   /* Champs [data-site] dans les pages */
