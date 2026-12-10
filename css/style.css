@@ -366,6 +366,14 @@ dialog.lb::backdrop{background:#fff}
 }
 @media (max-width:899px){.page-hero .wrap.has-ic .hero-ic{order:-1;justify-self:end;height:88px}}
 
-/* Définition du diaporama : texte manuscrit détouré (image blanche sur fond transparent), sur deux lignes au centre de la photo */
-.sl-defn img{display:block;width:100%;max-width:1100px;height:auto;filter:drop-shadow(0 1px 10px rgba(0,0,0,.55));pointer-events:none;user-select:none;-webkit-user-drag:none}
-@media (max-width:700px){.sl-defn{padding-inline:8px;top:30%}.sl-defn img{max-width:none}}
+/* Définition du diaporama : écriture manuscrite détourée (blanc sur fond transparent), au centre de la photo */
+.slider::after{background:rgba(0,0,0,.34)}
+.sl-defn img{display:block;width:auto;height:auto;max-width:100%;max-height:min(54svh,440px);filter:drop-shadow(0 0 2px rgba(0,0,0,.6)) drop-shadow(0 1px 14px rgba(0,0,0,.7));pointer-events:none;user-select:none;-webkit-user-drag:none}
+@media (max-width:700px){
+  /* téléphone : écriture sur plus de lignes, donc diaporama plus haut ; glisser du doigt pour changer de photo */
+  .slider{aspect-ratio:4/5}
+  .sl-arrow{display:none}
+  .slider::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.45) 60%,rgba(0,0,0,.32) 100%)}
+  .sl-defn{padding-inline:30px;top:43%}
+  .sl-defn img{max-height:none}
+}
