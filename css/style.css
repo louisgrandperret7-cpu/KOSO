@@ -346,5 +346,9 @@ dialog.lb::backdrop{background:#fff}
 
 /* Pictogrammes du menu : carreau, robinet, meuble (dessins noirs détourés) */
 .menu-l{display:inline-flex;align-items:center;gap:clamp(12px,1.6vw,20px)}
-.menu-ic{height:1.3em;width:auto;max-width:none;flex:none;display:block}
-.menu-ic[src*="carrelage"]{height:1.7em}
+.menu-ic{height:1.45em;width:auto;max-width:none;flex:none;display:block}
+
+/* Menu : lignes de même hauteur, sous-menus d'une taille unique */
+.menu-acc .menu-h{min-height:clamp(76px,8vw,98px);padding-block:8px}
+.menu-acc ul{font-size:19px;gap:0;padding-bottom:20px}
+.menu-acc li a{padding:9px 0;font-weight:500;line-height:1.3}
