@@ -365,3 +365,7 @@ dialog.lb::backdrop{background:#fff}
   .page-hero .wrap.has-ic .row{padding-right:calc(var(--ic-h)*1.25 + 3vw)}
 }
 @media (max-width:899px){.page-hero .wrap.has-ic .hero-ic{order:-1;justify-self:end;height:88px}}
+
+/* Définition du diaporama : texte manuscrit détouré (image blanche sur fond transparent) */
+.sl-defn img{display:block;width:100%;max-width:1000px;height:auto;filter:drop-shadow(0 1px 10px rgba(0,0,0,.55));pointer-events:none;user-select:none;-webkit-user-drag:none}
+@media (max-width:700px){.sl-defn{padding-inline:14px;top:27%}.sl-defn img{max-width:none}}
