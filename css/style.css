@@ -294,7 +294,7 @@ dialog.lb::backdrop{background:#fff}
 .faience{margin-top:14px;font-size:clamp(17px,1.5vw,20px)}
 
 /* Menu : volets qui glissent */
-.menu-acc{display:grid;align-content:start;width:100%;margin:0;border-top:1px solid var(--rule)}
+.menu-acc{display:grid;align-content:start;width:100%;margin:0;border-top:0}
 .menu-it,.menu-solo{border-bottom:1px solid var(--hair)}
 .menu-acc .menu-h{display:flex;justify-content:space-between;align-items:center;width:100%;padding:clamp(14px,2vw,20px) 0;text-align:left;cursor:pointer}
 .menu-acc .pm{position:relative;width:16px;height:16px;flex:none}
