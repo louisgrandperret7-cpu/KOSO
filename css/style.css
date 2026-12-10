@@ -341,3 +341,7 @@ dialog.lb::backdrop{background:#fff}
 .bb-l img{height:36px;width:auto;max-width:190px;display:block}
 .bb-l img.mono{filter:brightness(0)}
 @media (max-width:700px){.bb-l img{height:28px}}
+
+/* Pictogrammes du menu : carreau, robinet, meuble (dessins noirs détourés) */
+.menu-l{display:inline-flex;align-items:center;gap:clamp(12px,1.6vw,20px)}
+.menu-ic{height:1.3em;width:auto;max-width:none;flex:none;display:block}
