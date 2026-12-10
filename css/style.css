@@ -345,13 +345,17 @@ dialog.lb::backdrop{background:#fff}
 @media (max-width:700px){.bb-l img{height:28px}}
 
 /* Pictogrammes du menu : carreau, robinet, meuble (dessins noirs détourés) */
-.menu-l{display:inline-flex;align-items:center;gap:clamp(12px,1.6vw,20px)}
-.menu-ic{height:1.45em;width:auto;max-width:none;flex:none;display:block}
+.menu-l{display:inline-flex;align-items:center;gap:.5em}
+/* Les trois dessins ont la même surface visible (hauteur calculée d'après leur proportion) : le robinet, étroit, est plus haut ; le carreau et le meuble, larges, plus bas */
+.menu-ic{width:auto;max-width:none;flex:none;display:block;height:1.5em}
+.menu-ic[src*="/carrelage.png"]{height:1.35em;opacity:.86}
+.menu-ic[src*="/eau.png"]{height:1.95em}
+.menu-ic[src*="/deco.png"]{height:1.55em}
 
 /* Menu : lignes de même hauteur, sous-menus d'une taille unique */
-.menu-acc .menu-h{min-height:clamp(76px,8vw,98px);padding-block:8px}
-.menu-acc ul{font-size:19px;gap:0;padding-bottom:20px}
-.menu-acc li a{padding:9px 0;font-weight:500;line-height:1.3}
+.menu-acc .menu-h{min-height:clamp(80px,8.4vw,108px);padding-block:8px}
+.menu-acc ul{font-family:var(--f-menu);font-size:clamp(19px,1.7vw,22px);gap:0;padding-bottom:20px}
+.menu-acc li a{padding:9px 0;font-weight:500;line-height:1.25;letter-spacing:-.01em}
 
 /* Dessin du menu (carreau, robinet, meuble) dans l'en-tête des pages de catégorie */
 .page-hero{--ic-h:clamp(110px,12.5vw,200px)}
