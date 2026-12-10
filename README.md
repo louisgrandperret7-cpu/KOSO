@@ -5,7 +5,7 @@ Site statique (HTML, CSS, JavaScript, sans outil de build) du showroom Kōsō, 1
 ## Pages
 - `index.html` : diaporama de photos, bandeau de définition qui défile, présentation, liste des marques de A à Z
 - `carrelage.html` : sélection de carreaux, puis chaque marque avec son origine en deux lignes et 5 photos (agrandissement au clic)
-- `salle-de-bain.html` : meubles, baignoires, receveurs, parois de douche, robinetterie, radiateurs
+- `salle-de-bain.html` : meubles, baignoires, receveurs, parois de douche, robinetterie, sèche-serviettes
 - `showroom.html` : photos, adresse et horaires
 - `contact.html` : formulaire de projet
 
