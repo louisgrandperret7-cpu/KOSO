@@ -15,8 +15,10 @@
   if ((D.groups && D.groups[page]) || page === 'sous') {
     const root = $('#brands'), jump = $('#jump');
     const SP = page === 'sous';
-    let subDef = null;
-    if (SP) { const c = new URLSearchParams(location.search).get('c'); Object.keys(D.subs).some(k => { const f = D.subs[k].find(s => s.id === c); if (f) { subDef = f; return true } }); }
+    let subDef = null, subKey = null;
+    if (SP) { const c = new URLSearchParams(location.search).get('c'); Object.keys(D.subs).some(k => { const f = D.subs[k].find(s => s.id === c); if (f) { subDef = f; subKey = k; return true } }); }
+    /* le dessin du menu parent (carreau, robinet ou meuble) dans l'en-tête */
+    const icEl = $('#sous-ic'); if (SP && icEl && subKey && ['carrelage', 'eau', 'deco'].includes(subKey)) { icEl.src = `assets/img/icons/${subKey}.png?v=3`; icEl.hidden = false; }
     if (SP && subDef) { document.title = subDef.t + ' · Kōsō'; const h1 = $('#sous-t'), cr = $('#sous-cr'); h1 && (h1.textContent = subDef.t); cr && (cr.textContent = subDef.t); }
     const mine = SP ? (subDef ? subDef.b.map(k => D.brand(k)).filter(Boolean).sort(cmp) : []) : D.brands.filter(b => b.page === page).sort(cmp);
     let html = '', gi = 0;
