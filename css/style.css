@@ -366,6 +366,6 @@ dialog.lb::backdrop{background:#fff}
 }
 @media (max-width:899px){.page-hero .wrap.has-ic .hero-ic{order:-1;justify-self:end;height:88px}}
 
-/* Définition du diaporama : texte manuscrit détouré (image blanche sur fond transparent), en bloc au centre de la photo */
-.sl-defn img{display:block;width:auto;max-width:100%;height:min(46svh,380px);filter:drop-shadow(0 1px 10px rgba(0,0,0,.55));pointer-events:none;user-select:none;-webkit-user-drag:none}
-@media (max-width:700px){.sl-defn{padding-inline:70px;top:40%}.sl-defn img{height:min(172px,54vw)}}
+/* Définition du diaporama : texte manuscrit détouré (image blanche sur fond transparent), sur deux lignes au centre de la photo */
+.sl-defn img{display:block;width:100%;max-width:1100px;height:auto;filter:drop-shadow(0 1px 10px rgba(0,0,0,.55));pointer-events:none;user-select:none;-webkit-user-drag:none}
+@media (max-width:700px){.sl-defn{padding-inline:8px;top:30%}.sl-defn img{max-width:none}}
