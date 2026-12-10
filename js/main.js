@@ -14,8 +14,8 @@
     city: '54000 Nancy',
     phone: '[Téléphone]',
     phoneHref: '',                 // ex. '+33300000000'
-    email: '[Adresse e-mail]',
-    emailHref: '',                 // ex. 'contact@koso.fr' : active l'envoi du formulaire
+    email: 'contact@koso-studio.com',
+    emailHref: 'contact@koso-studio.com',   // active l'envoi du formulaire par la messagerie du visiteur
     instagram: '[Compte Instagram]',
     instagramHref: '',
     /* Réseaux affichés dans le héros : [nom, icône Phosphor, lien] */
