@@ -173,8 +173,14 @@ a:hover .arr{transform:translateX(3px)}
 .pc .m img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
 .pc .m:hover img{transform:scale(1.03)}
 .pc figcaption{font-size:14px;color:var(--muted)}
+/* Packshots et nuanciers sur fond blanc : image entière, sans recadrage */
+.pc-ct .m{background:#fff}
+.pc-ct .m img{object-fit:contain}
+.pc-ct .m:hover img{transform:none}
+/* 3 photos : une grande en bandeau, deux en dessous */
+@media (min-width:601px){.pc-n3 .pc-big .m{height:clamp(220px,40vw,520px)}}
 @media (min-width:900px){
-  .pc-n5,.pc-n3{grid-template-columns:repeat(3,1fr)}
+  .pc-n5,.pc-n6{grid-template-columns:repeat(3,1fr)}
   .pc-n2,.pc-n4{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:600px){.pc .m{height:42vw}.pc-big .m{height:62vw}}
