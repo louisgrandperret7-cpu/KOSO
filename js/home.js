@@ -36,8 +36,8 @@
   if (bb && D.brands) {
     const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
     const list = [...D.brands].sort((a, b) => norm(a.name).localeCompare(norm(b.name), 'fr', { numeric: true }));
-    const LOGO = { botteganove: ['botteganove.svg', 1], cesi: ['cesi.png', 1], living: ['living.svg', 1], progress: ['progress.png', 1], sodai: ['sodai.png?v=2', 0], fantini: ['fantini.png', 0], antrax: ['antrax.svg', 1], cielo: ['cielo.svg', 1], ideagroup: ['ideagroup.svg', 0], litokol: ['litokol.svg', 0], mirage: ['mirage.svg', 1], orac: ['orac.svg', 1], terratinta: ['terratinta.png', 0] };
-    const one = list.map(b => { const L = LOGO[b.id]; return `<span class="bb-i${L ? ' bb-l' : ''}" aria-label="${esc(b.name)}">${L ? `<img src="assets/img/logos/${L[0]}" alt="${esc(b.name)}" class="${L[1] ? 'mono' : ''}" height="36">` : esc(b.name)}</span>` }).join('');
+    const LOGO = { botteganove: ['botteganove.svg', 1, 32], cesi: ['cesi.png', 1, 22], living: ['living.svg', 1, 30], progress: ['progress.png', 1, 32], sodai: ['sodai.png?v=2', 0, 30], fantini: ['fantini.png', 0, 26], antrax: ['antrax.svg', 1, 16], cielo: ['cielo.svg', 1, 25], ideagroup: ['ideagroup.svg', 0, 38], litokol: ['litokol.svg', 0, 28], mirage: ['mirage.svg', 1, 28], orac: ['orac.svg', 1, 32], terratinta: ['terratinta.png', 0, 38] };
+    const one = list.map(b => { const L = LOGO[b.id]; return `<span class="bb-i${L ? ' bb-l' : ''}" aria-label="${esc(b.name)}">${L ? `<img src="assets/img/logos/${L[0]}" alt="${esc(b.name)}" class="${L[1] ? 'mono' : ''}" style="--lh:${L[2]}">` : esc(b.name)}</span>` }).join('');
     const grp = `<div class="bb-g">${one}</div>`;
     bb.innerHTML = grp + grp;
     bb.style.animationDuration = Math.max(30, Math.round(bb.firstChild.scrollWidth / 70)) + 's';

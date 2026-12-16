@@ -345,9 +345,10 @@ dialog.lb::backdrop{background:#fff}
 @media (max-width:700px){.sl-defn em{font-size:20px;gap:2px}}
 @media (max-width:700px){.sl-defn{top:40%}.sl-defn em{font-size:17px;line-height:1.1;max-width:none}}
 
-.bb-l img{height:36px;width:auto;max-width:190px;display:block}
+/* chaque logo a sa hauteur (--lh, en px) réglée pour que tous aient le même poids visuel */
+.bb-l img{height:calc(var(--lh,32) * 1px);width:auto;max-width:none;display:block}
 .bb-l img.mono{filter:brightness(0)}
-@media (max-width:700px){.bb-l img{height:28px}}
+@media (max-width:700px){.bb-l img{height:calc(var(--lh,32) * .78px)}}
 
 /* Pictogrammes du menu : carreau, robinet, meuble (dessins noirs détourés) */
 .menu-l{display:inline-flex;align-items:center;gap:clamp(12px,1.6vw,20px)}
