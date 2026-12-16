@@ -373,7 +373,7 @@ dialog.lb::backdrop{background:#fff}
 
 /* Définition du diaporama : écriture manuscrite détourée (blanc sur fond transparent), au centre de la photo */
 .slider::after{background:rgba(0,0,0,.34)}
-.sl-defn img{display:block;width:auto;height:auto;max-width:100%;max-height:min(54svh,440px);filter:drop-shadow(0 0 2px rgba(0,0,0,.6)) drop-shadow(0 1px 14px rgba(0,0,0,.7));pointer-events:none;user-select:none;-webkit-user-drag:none}
+.sl-defn img{display:block;width:auto;height:auto;max-width:100%;max-height:min(50svh,352px);filter:drop-shadow(0 0 2px rgba(0,0,0,.6)) drop-shadow(0 1px 14px rgba(0,0,0,.7));pointer-events:none;user-select:none;-webkit-user-drag:none}
 @media (max-width:700px){
   /* téléphone : écriture sur plus de lignes, donc diaporama plus haut ; glisser du doigt pour changer de photo */
   .slider{aspect-ratio:4/5}
