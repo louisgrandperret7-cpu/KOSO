@@ -12,6 +12,37 @@
   const photos = b => (b.ph || []).map(p => ({ s: `b/${b.id}-${p.n}.jpg`, m: `b/s-${b.id}-${p.n}.jpg`, x: `b/m-${b.id}-${p.n}.jpg`, w: p.w || 2400, mw: p.mw || 1200, mm: p.mm || 2400, c: p.c, fit: p.fit, ar: p.ar || 1.5 }));
   D.photosOf = photos;
 
+  /* ——— Disposition des photos : rangées ajustées, chaque photo est montrée en entier ———
+     Les photos gardent leur ordre. On choisit le découpage en rangées qui donne des hauteurs proches
+     d'une hauteur cible. Dans une rangée, chaque photo prend une largeur proportionnelle à son format
+     (--ar = largeur / hauteur) : toutes ont la même hauteur et aucune n'est recadrée. */
+  const justify = pc => {
+    const figs = $$('.pc-i', pc), W = pc.clientWidth; if (!figs.length || !W) return;
+    const ars = figs.map(f => parseFloat(f.style.getPropertyValue('--ar')) || 1.5);
+    const g = Math.min(24, Math.max(12, innerWidth * .016));
+    const T = W < 600 ? 300 : Math.min(360, Math.max(250, W * .25)), maxK = W < 600 ? 2 : 3, n = ars.length;
+    /* hauteur maximale d'une photo : elle doit tenir à l'écran. Au-delà, la rangée est plus étroite et centrée. */
+    const Hmax = W < 600 ? Math.min(560, Math.max(380, innerHeight - 120)) : Math.min(720, Math.max(460, innerHeight - 140));
+    const cost = Array(n + 1).fill(Infinity), prv = Array(n + 1).fill(0); cost[0] = 0;
+    const rowOf = (j, i) => { let sum = 0; for (let k = j; k < i; k++) sum += ars[k]; const gaps = g * (i - j - 1), h = Math.min((W - gaps) / sum, Hmax); return { h, used: sum * h + gaps } };
+    for (let i = 1; i <= n; i++) {
+      for (let j = i - 1; j >= 0 && i - j <= maxK; j--) {
+        const r = rowOf(j, i), u = (W - r.used) / W, c = cost[j] + Math.log(r.h / T) ** 2 + 1.5 * u * u + (i - j === 1 && n > 1 && W >= 900 ? .5 : 0);
+        if (c < cost[i]) { cost[i] = c; prv[i] = j }
+      }
+    }
+    const rows = []; for (let i = n; i > 0; i = prv[i]) rows.unshift([prv[i], i]);
+    const key = rows.map(r => r.join('-')).join('|');
+    if (pc.dataset.lay !== key) {
+      pc.dataset.lay = key; pc.replaceChildren();
+      rows.forEach(([a, b]) => { const row = document.createElement('div'); row.className = 'pc-row'; figs.slice(a, b).forEach(f => row.append(f)); pc.append(row) });
+    }
+    $$('.pc-row', pc).forEach((row, k) => { const r = rowOf(rows[k][0], rows[k][1]); row.style.maxWidth = r.used < W - 1 ? Math.floor(r.used) + 'px' : '' });
+    $$('.pc-i', pc).forEach(f => { const im = $('img[srcset]', f), w = f.getBoundingClientRect().width; if (im && w) im.sizes = Math.round(w) + 'px' });
+  };
+  /* recalcule la disposition quand la largeur change (rotation de l'écran, fenêtre redimensionnée) */
+  const watch = (el, fn) => { let lastW = el.clientWidth, raf = 0; new ResizeObserver(() => { if (el.clientWidth === lastW) return; lastW = el.clientWidth; cancelAnimationFrame(raf); raf = requestAnimationFrame(fn) }).observe(el) };
+
   if ((D.groups && D.groups[page]) || page === 'sous') {
     const root = $('#brands'), jump = $('#jump');
     const SP = page === 'sous';
@@ -47,39 +78,8 @@
     });
     root.innerHTML = html;
 
-    /* ——— Disposition des photos : rangées ajustées, chaque photo est montrée en entier ———
-       Les photos gardent leur ordre. Pour chaque marque, on choisit le découpage en rangées qui donne
-       des hauteurs proches d'une hauteur cible. Dans une rangée, chaque photo prend une largeur
-       proportionnelle à son format : toutes ont la même hauteur et aucune n'est recadrée. */
-    const layoutPhotos = () => {
-      $$('.pc', root).forEach(pc => {
-        const figs = $$('.pc-i', pc), W = pc.clientWidth; if (!figs.length || !W) return;
-        const ars = figs.map(f => parseFloat(f.style.getPropertyValue('--ar')) || 1.5);
-        const g = Math.min(24, Math.max(12, innerWidth * .016));
-        const T = W < 600 ? 300 : Math.min(360, Math.max(250, W * .25)), maxK = W < 600 ? 2 : 3, n = ars.length;
-        /* hauteur maximale d'une photo : elle doit tenir à l'écran. Au-delà, la rangée est plus étroite et centrée. */
-        const Hmax = W < 600 ? Math.min(560, Math.max(380, innerHeight - 120)) : Math.min(720, Math.max(460, innerHeight - 140));
-        const cost = Array(n + 1).fill(Infinity), prv = Array(n + 1).fill(0); cost[0] = 0;
-        const rowOf = (j, i) => { let sum = 0; for (let k = j; k < i; k++) sum += ars[k]; const gaps = g * (i - j - 1), h = Math.min((W - gaps) / sum, Hmax); return { h, used: sum * h + gaps } };
-        for (let i = 1; i <= n; i++) {
-          for (let j = i - 1; j >= 0 && i - j <= maxK; j--) {
-            const r = rowOf(j, i), u = (W - r.used) / W, c = cost[j] + Math.log(r.h / T) ** 2 + 1.5 * u * u + (i - j === 1 && n > 1 && W >= 900 ? .5 : 0);
-            if (c < cost[i]) { cost[i] = c; prv[i] = j }
-          }
-        }
-        const rows = []; for (let i = n; i > 0; i = prv[i]) rows.unshift([prv[i], i]);
-        const key = rows.map(r => r.join('-')).join('|');
-        if (pc.dataset.lay !== key) {
-          pc.dataset.lay = key; pc.replaceChildren();
-          rows.forEach(([a, b]) => { const row = document.createElement('div'); row.className = 'pc-row'; figs.slice(a, b).forEach(f => row.append(f)); pc.append(row) });
-        }
-        $$('.pc-row', pc).forEach((row, k) => { const r = rowOf(rows[k][0], rows[k][1]); row.style.maxWidth = r.used < W - 1 ? Math.floor(r.used) + 'px' : '' });
-        $$('.pc-i', pc).forEach(f => { const im = $('img', f), w = f.getBoundingClientRect().width; if (im && w) im.sizes = Math.round(w) + 'px' });
-      });
-    };
-    layoutPhotos();
-    let lastW = root.clientWidth, raf = 0;
-    new ResizeObserver(() => { if (root.clientWidth === lastW) return; lastW = root.clientWidth; cancelAnimationFrame(raf); raf = requestAnimationFrame(layoutPhotos) }).observe(root);
+    const layoutPhotos = () => $$('.pc', root).forEach(justify);
+    layoutPhotos(); watch(root, layoutPhotos);
 
     const cx = $('#carreaux-grid');
     if (cx) cx.innerHTML = (D.carreaux || []).map((c, i) => `<figure class="cx rv" data-d="${(i % 4 * .05).toFixed(2)}">
@@ -112,11 +112,17 @@
 
   /* ——— Showroom : photos déposées dans assets/img/showroom/ ——— */
   if (page === 'showroom') {
+    /* Mêmes rangées ajustées que les marques : chaque photo est montrée en entier, quel que soit son format.
+       Un emplacement vide a un format 3:2 ; dès qu'une photo est chargée, elle prend son format réel. */
     const grid = $('#sr-photos'), N = 6;
-    grid.innerHTML = Array.from({ length: N }, (_, i) => `<figure class="srp${i === 0 ? ' srp-big' : ''}" data-n="${i + 1}"><div class="srp-ph"><span class="todo">Photo du showroom à ajouter</span><small>assets/img/showroom/showroom-${i + 1}.jpg</small></div></figure>`).join('');
-    $$('.srp', grid).forEach(f => {
+    grid.innerHTML = Array.from({ length: N }, (_, i) => `<figure class="pc-i" style="--ar:1.5" data-n="${i + 1}"><div class="m sr-m"><span class="todo">Photo du showroom à ajouter</span><small>assets/img/showroom/showroom-${i + 1}.jpg</small></div></figure>`).join('');
+    justify(grid); watch(grid, () => justify(grid));
+    $$('.pc-i', grid).forEach(f => {
       const im = new Image();
-      im.onload = () => { im.alt = `Showroom Kōsō, vue ${f.dataset.n}`; f.innerHTML = ''; f.append(im) };
+      im.onload = () => {
+        im.alt = `Showroom Kōsō, vue ${f.dataset.n}`; f.style.setProperty('--ar', (im.naturalWidth / im.naturalHeight).toFixed(4));
+        const m = $('.m', f); m.classList.remove('sr-m'); m.replaceChildren(im); justify(grid);
+      };
       im.src = `assets/img/showroom/showroom-${f.dataset.n}.jpg`;
     });
   }

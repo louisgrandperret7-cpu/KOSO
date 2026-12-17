@@ -99,8 +99,10 @@ a:hover .arr{transform:translateX(3px)}
 /* ==========================================================================
    ACCUEIL
    ========================================================================== */
-.slider{position:relative;height:min(78svh,860px);min-height:360px;background:var(--soft);overflow:hidden}
-.slides img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity 1s ease}
+/* Diaporama : chaque vue est montrée en entier ; la bande restante est remplie par un fond flou de la même photo */
+.slider{position:relative;height:min(86svh,900px);min-height:360px;background:#0d0d0d;overflow:hidden}
+.slider::before{content:'';position:absolute;inset:-48px;background:var(--sl-bg,none) center/cover no-repeat;filter:blur(36px) brightness(.55) saturate(1.1)}
+.slides img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;opacity:0;transition:opacity 1s ease}
 .slides img.is-on{opacity:1}
 .sl-arrow{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;border:1.5px solid rgba(255,255,255,.9);border-radius:50%;color:#fff;font-size:20px;background:rgba(0,0,0,.08);transition:background-color .25s}
 .sl-arrow:hover{background:rgba(0,0,0,.28)}
@@ -126,10 +128,12 @@ a:hover .arr{transform:translateX(3px)}
 
 .sec{padding-block:clamp(56px,7vw,100px)}
 .sec .sec-t{margin-bottom:clamp(32px,4vw,56px)}
+/* Cartes d'accueil : chaque photo est montrée en entier (--ar = largeur / hauteur de la photo).
+   Sur grand écran, les trois cartes ont la même hauteur de photo et une largeur proportionnelle à leur format. */
 .cards2{display:grid;gap:clamp(28px,3vw,44px) clamp(20px,2.4vw,36px)}
-@media (min-width:800px){.cards2{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:800px){.cards2{display:flex;align-items:flex-start}.card{flex:calc(var(--ar,1.5) * 1000) 1 0;min-width:0}}
 .card{display:grid;gap:16px;align-content:start}
-.card-m{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--soft)}
+.card-m{display:block;aspect-ratio:var(--ar,4/3);overflow:hidden;background:var(--soft)}
 .card-m img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
 .card:hover .card-m img{transform:scale(1.03)}
 .card-c{display:grid;gap:2px;font-size:clamp(20px,1.6vw,24px);font-weight:700;letter-spacing:-.02em}
@@ -211,13 +215,12 @@ dialog.lb::backdrop{background:#fff}
 @media (max-width:700px){.lb-in{left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 76px)}.lb-prev,.lb-next{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);margin:0}.lb-prev{left:calc(50% - 56px)}.lb-next{right:calc(50% - 56px)}}
 
 /* Showroom */
-.sr-photos{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(150px,20vw,300px);gap:clamp(8px,1vw,16px)}
-.srp{position:relative;overflow:hidden;background:var(--soft);margin:0}
-.srp img{width:100%;height:100%;object-fit:cover}
-.srp-big{grid-column:span 2;grid-row:span 2}
-.srp-ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;padding:16px;text-align:center}
-.srp-ph small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-@media (max-width:700px){.sr-photos{grid-template-columns:repeat(2,1fr);grid-auto-rows:40vw}.srp-ph .todo{white-space:normal}}
+/* Photos du showroom : mêmes rangées ajustées que les marques (.pc, voir pages.js), photos montrées en entier */
+.sr-photos .m{cursor:default}
+.sr-photos .m:hover img{transform:none}
+.pc .sr-m{display:grid;place-content:center;justify-items:center;gap:8px;padding:16px;text-align:center}
+.sr-m small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+@media (max-width:700px){.sr-m .todo{white-space:normal}}
 .sr-info{display:grid;padding-block:clamp(40px,6vw,88px);border-bottom:1px solid var(--hair)}
 @media (min-width:900px){.sr-info{grid-template-columns:1fr 1fr;column-gap:6vw}}
 .sr-card{padding-block:24px;border-top:1px solid var(--rule)}
@@ -368,7 +371,7 @@ dialog.lb::backdrop{background:#fff}
 @media (max-width:899px){.page-hero .wrap.has-ic .hero-ic{order:-1;justify-self:end;height:88px}}
 
 /* Définition du diaporama : écriture manuscrite détourée (blanc sur fond transparent), au centre de la photo */
-.slider::after{background:rgba(0,0,0,.34)}
+.slider::after{background:radial-gradient(ellipse 58% 62% at 50% 48%,rgba(0,0,0,.5),rgba(0,0,0,.3) 75%)}
 .sl-defn img{display:block;width:auto;height:auto;max-width:100%;max-height:min(50svh,352px);filter:drop-shadow(0 0 2px rgba(0,0,0,.6)) drop-shadow(0 1px 14px rgba(0,0,0,.7));pointer-events:none;user-select:none;-webkit-user-drag:none}
 @media (max-width:700px){
   /* téléphone : écriture sur plus de lignes, donc diaporama plus haut ; glisser du doigt pour changer de photo */

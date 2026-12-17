@@ -14,6 +14,9 @@
     slides.forEach(im => im.classList.toggle('is-on', im === next));
     $$('i', dots).forEach((d, k) => d.classList.toggle('is-on', k === si));
     rn.textContent = next.dataset.room; rr.textContent = next.dataset.ref;
+    /* fond flou : la même photo, pour remplir les côtés quand la vue est plus étroite que l'écran */
+    const bg = () => $('.slider').style.setProperty('--sl-bg', `url("${next.currentSrc || next.src}")`);
+    next.complete && next.naturalWidth ? bg() : next.addEventListener('load', bg, { once: true });
   };
   const run = () => { clearInterval(st); if (!paused) st = setInterval(() => show(si + 1), 5000) };
   const setPaused = p => {
