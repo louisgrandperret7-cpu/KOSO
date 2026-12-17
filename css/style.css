@@ -381,3 +381,9 @@ dialog.lb::backdrop{background:#fff}
   .sl-defn{padding-inline:30px;top:41.5%}
   .sl-defn img{max-height:none}
 }
+
+/* Page KŌSŌ, késaco ? : texte en plusieurs paragraphes, titre aligné en haut, signature en gras */
+.page-hero .row--top{align-items:start}
+.lede-blk{display:grid;gap:14px;max-width:56ch}
+.lede-blk .lede{max-width:none}
+.lede-sign{font-weight:700;font-size:clamp(19px,1.7vw,24px);letter-spacing:-.01em;line-height:1.3;margin-top:6px}
