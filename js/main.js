@@ -12,15 +12,15 @@
   D.SITE = {
     address: '104 rue Saint-Dizier',
     city: '54000 Nancy',
-    phone: '[Téléphone]',
-    phoneHref: '',                 // ex. '+33300000000'
+    phone: '06 30 18 61 31',
+    phoneHref: '+33630186131',     // numéro cliquable (tel:)
     email: 'contact@koso-studio.com',
     emailHref: 'contact@koso-studio.com',   // active l'envoi du formulaire par la messagerie du visiteur
     instagram: '[Compte Instagram]',
     instagramHref: '',
     /* Réseaux affichés dans le héros : [nom, icône Phosphor, lien] */
     socials: [['Instagram', 'instagram', ''], ['Facebook', 'facebook', ''], ['Pinterest', 'pinterest', '']],
-    hours: [['Lundi', '[Horaires]'], ['Mardi — Vendredi', '[Horaires]'], ['Samedi', '[Horaires]'], ['Dimanche', 'Fermé']]
+    hours: [['Lundi — Samedi', '10h–12h / 13h–18h'], ['Dimanche', 'Fermé']]
   };
 
   const mm = q => { try { return matchMedia(q).matches } catch (e) { return false } };
@@ -131,6 +131,7 @@
   D.$$('[data-site]').forEach(el => {
     const k = el.dataset.site;
     if (k === 'hours') el.innerHTML = D.SITE.hours.map(([d, h]) => `<span>${d}</span><span>${ph(h)}</span>`).join('');
+    else if (k === 'phone' && D.SITE.phoneHref) el.innerHTML = `<a href="tel:${D.SITE.phoneHref}">${D.esc(D.SITE.phone)}</a>`;
     else el.innerHTML = ph(D.SITE[k] || '');
   });
 
