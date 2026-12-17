@@ -378,6 +378,6 @@ dialog.lb::backdrop{background:#fff}
   .slider{aspect-ratio:4/5}
   .sl-arrow{display:none}
   .slider::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.45) 60%,rgba(0,0,0,.32) 100%)}
-  .sl-defn{padding-inline:30px;top:43%}
+  .sl-defn{padding-inline:30px;top:41.5%}
   .sl-defn img{max-height:none}
 }
