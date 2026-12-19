@@ -372,7 +372,12 @@ dialog.lb::backdrop{background:#fff}
 
 /* Définition du diaporama : écriture manuscrite détourée (blanc sur fond transparent), au centre de la photo */
 .slider::after{background:radial-gradient(ellipse 58% 62% at 50% 48%,rgba(0,0,0,.5),rgba(0,0,0,.3) 75%)}
-.sl-defn img{display:block;width:auto;height:auto;max-width:100%;max-height:min(50svh,352px);filter:drop-shadow(0 0 2px rgba(0,0,0,.6)) drop-shadow(0 1px 14px rgba(0,0,0,.7));pointer-events:none;user-select:none;-webkit-user-drag:none}
+.sl-defn img{display:block;width:auto;height:auto;max-width:100%;max-height:min(34svh,300px);filter:drop-shadow(0 0 2px rgba(0,0,0,.6)) drop-shadow(0 1px 14px rgba(0,0,0,.7));pointer-events:none;user-select:none;-webkit-user-drag:none}
+@supports (height:1cqh){
+  /* le bloc suit la taille réelle du diaporama et reste à l'intérieur de la photo (tout en hauteur, 0,87 de large pour 1 de haut) */
+  .slider{container-type:size}
+  .sl-defn img{max-width:min(62cqh,90cqw);max-height:40cqh}
+}
 @media (max-width:700px){
   /* téléphone : écriture sur plus de lignes, donc diaporama plus haut ; glisser du doigt pour changer de photo */
   .slider{aspect-ratio:4/5}
@@ -381,6 +386,7 @@ dialog.lb::backdrop{background:#fff}
   .sl-defn{padding-inline:30px;top:41.5%}
   .sl-defn img{max-height:none}
 }
+@media (max-width:700px){@supports (height:1cqh){.sl-defn img{max-width:66cqw;max-height:none}}}
 
 /* Page KŌSŌ, késaco ? : texte en plusieurs paragraphes, titre aligné en haut, signature en gras */
 .page-hero .row--top{align-items:start}
