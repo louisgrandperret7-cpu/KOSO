@@ -373,7 +373,7 @@ dialog.lb::backdrop{background:#fff}
 @supports (height:1cqh){
   /* le bloc suit la taille réelle du diaporama et reste à l'intérieur de la photo (tout en hauteur, 0,87 de large pour 1 de haut) */
   .slider{container-type:size}
-  .sl-defn img{max-width:min(62cqh,90cqw);max-height:40cqh}
+  .sl-defn img{max-width:min(60cqh,90cqw);max-height:40cqh}
 }
 @media (max-width:700px){
   /* téléphone : écriture sur plus de lignes, donc diaporama plus haut ; glisser du doigt pour changer de photo */
