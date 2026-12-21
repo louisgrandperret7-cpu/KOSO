@@ -118,6 +118,8 @@ a:hover .arr{transform:translateX(3px)}
 .kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .intro-t{font-size:clamp(76px,13vw,200px);line-height:.95;letter-spacing:-.055em}
 .intro-t .sq{width:.2em;height:.2em;margin-left:.06em}
+.intro-tag{font-family:"Instrument Serif","Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(30px,4.7vw,68px);line-height:1.05;letter-spacing:-.01em;margin-top:clamp(2px,.6vw,10px);max-width:100%;text-wrap:balance}
+.intro-tag em{font-style:italic}
 .intro-l{font-size:clamp(17px,1.35vw,19px);font-weight:400;max-width:54ch;text-wrap:pretty}
 .defn{display:grid;gap:4px;font-size:clamp(16px,1.5vw,20px);line-height:1.45;max-width:72ch;text-wrap:balance}
 .defn span{display:block}
