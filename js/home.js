@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const D = window.KOSO, $ = D.$, $$ = D.$$, esc = D.esc;
-  const slides = $$('#slides img'), rn = $('#room-name'), rr = $('#room-ref'), pb = $('#slides-pause'), dots = $('#sl-dots');
+  const slides = $$('#slides img'), pb = $('#slides-pause'), dots = $('#sl-dots');
   dots.innerHTML = slides.map(() => '<i></i>').join('');
   let si = 0, st = null, paused = D.reduced;
   const show = i => {
@@ -13,7 +13,6 @@
     next.loading = 'eager'; slides[(si + 1) % slides.length].loading = 'eager';
     slides.forEach(im => im.classList.toggle('is-on', im === next));
     $$('i', dots).forEach((d, k) => d.classList.toggle('is-on', k === si));
-    rn.textContent = next.dataset.room; rr.textContent = next.dataset.ref;
     /* fond flou : la même photo, pour remplir les côtés quand la vue est plus étroite que l'écran */
     const bg = () => $('.slider').style.setProperty('--sl-bg', `url("${next.currentSrc || next.src}")`);
     next.complete && next.naturalWidth ? bg() : next.addEventListener('load', bg, { once: true });

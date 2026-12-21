@@ -69,8 +69,7 @@
             <p class="copy">${esc(b.story)}</p>
           </div>
           <div class="pc">${P.map((p, i) => `<figure class="pc-i${p.fit === 'contain' ? ' pc-ct' : ''} rv" style="--ar:${p.ar}" data-d="${(i * .05).toFixed(2)}">
-              <button type="button" class="m" data-b="${b.id}" data-i="${i}" aria-label="Agrandir : ${esc(b.name)} — ${esc(p.c)}"><img src="assets/img/${p.s}" srcset="assets/img/${p.m} ${p.mw}w, assets/img/${p.x} ${p.mm}w, assets/img/${p.s} ${p.w}w" sizes="(min-width:900px) 33vw, 100vw" alt="" loading="lazy" decoding="async"></button>
-              <figcaption>${esc(p.c)}</figcaption></figure>`).join('')}</div>
+              <button type="button" class="m" data-b="${b.id}" data-i="${i}" aria-label="Agrandir : ${esc(b.name)} — ${esc(p.c)}"><img src="assets/img/${p.s}" srcset="assets/img/${p.m} ${p.mw}w, assets/img/${p.x} ${p.mm}w, assets/img/${p.s} ${p.w}w" sizes="(min-width:900px) 33vw, 100vw" alt="" loading="lazy" decoding="async"></button></figure>`).join('')}</div>
         </article>`;
       });
       if (without.length) html += `<div class="also"><p class="label label--muted">Également au showroom</p><ul>${without.map(b => `<li id="${b.id}"><b>${esc(b.name)}</b><span class="label label--muted">${esc(b.place)}</span><span>${esc(b.story)}</span></li>`).join('')}</ul></div>`;
@@ -93,7 +92,7 @@
     const show = () => {
       const B = D.brand(cur.b), P = photos(B), p = P[cur.i];
       img.src = 'assets/img/' + p.s; img.alt = `${B.name} — ${p.c}`;
-      cap.textContent = `${B.name} — ${p.c}`;
+      cap.textContent = B.name;
       cnt.textContent = `${cur.i + 1} / ${P.length}`;
     };
     const step = d => { const n = photos(D.brand(cur.b)).length; cur.i = (cur.i + d + n) % n; show() };
